@@ -1,0 +1,16 @@
+[0m[1mdocker_volume.pa3_out: Refreshing state... [id=pa3-out][0m
+[0m[1mdocker_network.pa3_net: Refreshing state... [id=a6c170d863a25098c126ce5df2acf7b43e25506434cf88cbdede214451f3f450][0m
+[0m[1mdocker_container.pa3_app: Refreshing state... [id=ea7d9eac55c229cee571674f91b3fb1b22d57d136042d8c1acfa09d61a04c209][0m
+[0m[1mdocker_container.pa3_report: Refreshing state... [id=8f3fe3c374364103a821c6ace62095e7c4c4cf3fcd04a3fd77fb5362408ec89e][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+[0m[1m[32m
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.[0m
+[0m[1m[32m
+Outputs:
+
+[0mreport_url = "http://localhost:8800"
+student_id_last4 = "1210"

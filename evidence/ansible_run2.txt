@@ -1,0 +1,30 @@
+
+PLAY [Configure PA3 report server] *********************************************
+
+TASK [Install Python if missing] ***********************************************
+ok: [pa3-report]
+
+TASK [Gather facts] ************************************************************
+ok: [pa3-report]
+
+TASK [Install nginx] ***********************************************************
+ok: [pa3-report]
+
+TASK [Create nginx site configuration] *****************************************
+ok: [pa3-report]
+
+TASK [Read summary JSON] *******************************************************
+ok: [pa3-report]
+
+TASK [Parse summary JSON] ******************************************************
+ok: [pa3-report]
+
+TASK [Create report home page] *************************************************
+ok: [pa3-report]
+
+TASK [Ensure nginx is running] *************************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
