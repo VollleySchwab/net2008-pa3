@@ -1,0 +1,59 @@
+
+---
+- name: Configure PA3 report server
+  hosts: report
+  gather_facts: false
+
+  tasks:
+    - name: Install Python if missing
+      ansible.builtin.raw: |
+        if command -v python3 >/dev/null 2>&1; then
+          echo PYTHON_PRESENT
+        else
+          apt-get update && apt-get install -y python3 && echo PYTHON_INSTALLED
+        fi
+      register: python_bootstrap
+      changed_when: "'PYTHON_INSTALLED' in python_bootstrap.stdout"
+
+    - name: Gather facts
+      ansible.builtin.setup:
+
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+      notify: Reload nginx
+
+    - name: Create nginx site configuration
+      ansible.builtin.template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-enabled/default
+      notify: Reload nginx
+
+    - name: Read summary JSON
+      ansible.builtin.slurp:
+        src: "{{ summary_file }}"
+      register: summary_file_content
+
+    - name: Parse summary JSON
+      ansible.builtin.set_fact:
+        summary: "{{ summary_file_content.content | b64decode | from_json }}"
+
+    - name: Create report home page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+      notify: Reload nginx
+
+    - name: Ensure nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
